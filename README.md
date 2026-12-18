@@ -2,12 +2,16 @@
 
 A full-stack acoustic signal processing and machine learning application that analyzes recorded or uploaded human voice samples and predicts **Male** or **Female** vocal-range categories using calibrated classification models.
 
+## Live Demo
+
+- **Public App:** [https://ais-pre-pbbve5hdrlfthjkco5vzwf-745252652609.asia-southeast1.run.app](https://ais-pre-pbbve5hdrlfthjkco5vzwf-745252652609.asia-southeast1.run.app)
+
 ## Features
 
 - **Audio Input**
-  - Direct browser microphone recording (`MediaRecorder` + Web Audio API `AnalyserNode`) with Start, Pause, Resume, Stop, live waveform monitor, input level meter, playback preview, and Re-record controls.
-  - Drag-and-drop or file browser upload for `WAV`, `MP3`, `M4A`, `OGG`, `WEBM`, `FLAC`, and `AAC` (up to 20 MB / 120 seconds).
-  - Server-side FFmpeg decoding into 16 kHz mono 32-bit float PCM.
+  - Direct browser microphone recording (Web Audio API captured as 16 kHz mono 16-bit PCM `WAV` with `AnalyserNode` live waveform monitor) with Start, Pause, Resume, Stop, input level meter, playback preview, and Re-record controls.
+  - Drag-and-drop or file browser upload for `WAV`, `MP3`, `M4A`, `MP4`, `OGG`, `WEBM`, `FLAC`, and `AAC` (up to 20 MB / 120 seconds).
+  - Server-side FFmpeg decoding into 16 kHz mono 32-bit float PCM and normalized seekable WAV playback.
 - **Acoustic Feature Extraction (25 features)**
   - Fundamental frequency (F0 / Pitch): mean, median, 5th–95th percentile range, standard deviation, and voiced ratio via the **YIN** pitch detection algorithm with parabolic interpolation.
   - Perturbation & voice quality: local **Jitter (%)**, local **Shimmer (%)**, **Harmonic-to-Noise Ratio (HNR dB)**, estimated SNR, and clipping ratio.
@@ -38,9 +42,11 @@ A full-stack acoustic signal processing and machine learning application that an
 │   └── storage.ts               # UUID-confined audio storage, history persistence, safe CSV export
 ├── src/
 │   ├── types.ts                 # Shared TypeScript interfaces
-│   ├── utils/api.ts             # Typed API client and formatting helpers
+│   ├── utils/
+│   │   ├── api.ts               # Typed API client and formatting helpers
+│   │   └── wavRecorder.ts       # Browser 16-bit PCM WAV encoder & resampler
 │   ├── components/
-│   │   ├── AudioPlayer.tsx      # Custom scrubbable HTML5 audio player
+│   │   ├── AudioPlayer.tsx      # Dual-engine HTML5 + Web Audio fallback player
 │   │   ├── SpectrogramCanvas.tsx# High-DPI STFT spectrogram with hover coordinate probe
 │   │   ├── ChartsPanel.tsx      # Recharts waveform, pitch, spectrum, MFCC, metrics & confusion matrix
 │   │   ├── HomeDashboard.tsx    # Overview, reference WAV tests, ML evaluation & live retraining
