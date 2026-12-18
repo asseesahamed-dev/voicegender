@@ -1,0 +1,6 @@
+{
+  "name": "VoxSense Studio",
+  "description": "Acoustic signal processing and calibrated machine learning dashboard for voice gender recognition and spectral analysis.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
