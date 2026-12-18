@@ -4,7 +4,7 @@ A full-stack acoustic signal processing and machine learning application that an
 
 ## Live Demo
 
-- **Public App:** [https://ais-pre-pbbve5hdrlfthjkco5vzwf-745252652609.asia-southeast1.run.app](https://ais-pre-pbbve5hdrlfthjkco5vzwf-745252652609.asia-southeast1.run.app)
+- **Public App:** https://ai.studio/apps/522d7abf-d31e-4131-975b-2cf971628856
 
 ## Features
 
